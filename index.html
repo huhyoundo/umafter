@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수술 후 주의사항</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A962;
+            --gold-light: #E8D5A3;
+            --gold-dark: #A08030;
+            --bg-dark: #0A0A0F;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: rgba(255, 255, 255, 0.92);
+            --text-secondary: rgba(255, 255, 255, 0.6);
+            --text-muted: rgba(255, 255, 255, 0.4);
+            --accent-green: #1B4332;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.8;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 20% 0%, rgba(201, 169, 98, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(201, 169, 98, 0.05) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header-decoration {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .header-icon {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 8px;
+        }
+
+        .main-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: 15px;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--gold);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .glass-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .glass-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .glass-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .glass-card:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .glass-card:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+        .glass-card:nth-child(7) {
+            animation-delay: 0.6s;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            opacity: 0.5;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--gold);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .section-title-area h2 {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        .section-title-area span {
+            font-size: 11px;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Content Items */
+        .content-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .content-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .time-badge {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--bg-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .content-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .content-text strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: rgba(201, 169, 98, 0.08);
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-top: 25px;
+        }
+
+        .highlight-box.warning {
+            background: rgba(220, 53, 69, 0.08);
+            border-color: rgba(220, 53, 69, 0.2);
+        }
+
+        .highlight-box p {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .highlight-box strong {
+            color: var(--gold-light);
+        }
+
+        /* Image Section */
+        .image-container {
+            background: var(--accent-green);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .image-caption {
+            margin-top: 20px;
+        }
+
+        .image-caption h4 {
+            color: var(--gold-light);
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        .image-caption p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* Symptom Grid */
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .symptom-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .symptom-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(201, 169, 98, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .symptom-item h5 {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .symptom-item h5::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .symptom-item p {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* Emergency Section */
+        .emergency-section {
+            background: linear-gradient(135deg, rgba(201, 169, 98, 0.1), rgba(201, 169, 98, 0.05));
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(201, 169, 98, 0.1), transparent);
+            border-radius: 50%;
+        }
+
+        .emergency-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--gold-light);
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+        }
+
+        .emergency-subtitle {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .contact-label {
+            font-size: 11px;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .contact-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+        }
+
+        .contact-full {
+            grid-column: 1 / -1;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .footer-decoration {
+            color: var(--gold);
+            letter-spacing: 15px;
+            font-size: 10px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .main-title {
+                font-size: 28px;
+                letter-spacing: 8px;
+            }
+
+            .glass-card {
+                padding: 25px;
+            }
+
+            .symptom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-full {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-decoration">
+                <span class="header-line"></span>
+                <span class="header-icon">✦ ✦ ✦</span>
+                <span class="header-line"></span>
+            </div>
+            <h1 class="main-title">수술 후 주의사항</h1>
+            <p class="subtitle">Post-Operative Care Guide</p>
+        </header>
+
+        <!-- Section 1 -->
+        <section class="glass-card">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <div class="section-title-area">
+                    <h2>수술 후 식사 및 자세</h2>
+                    <span>Diet & Posture</span>
+                </div>
+            </div>
+            <div class="content-item">
+                <span class="time-badge">금식</span>
+                <p class="content-text">수술시간이 긴 경우 약간의 잠을 드시고 <strong>충분히 회복하신 후</strong> 드세요</p>
+            </div>
+            <div class="content-item">
+                <span class="time-badge">자세</span>
+                <p class="content-text">가슴유착을 위해 <strong>3일간은 바르게 누워</strong> 똑바로 누우세요. 수술 당일 30분~1시간 정도 보호자와 함께 천천히
+                    걸어주시기 바랍니다. (혈전 방지)</p>
+            </div>
+            <div class="highlight-box">
+                <p><strong>식단 권장:</strong> 간단한 식사, 비스, 혈관을 확장시키는 음식은 피하세요</p>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="glass-card">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <div class="section-title-area">
+                    <h2>약 복용 안내</h2>
+                    <span>Medication</span>
+                </div>
+            </div>
+            <div class="content-item">
+                <span class="time-badge">D+0</span>
+                <p class="content-text">수술당일: 저녁약은 수술부위의 <strong>통증이 있을 시만</strong> 복용하세요</p>
+            </div>
+            <div class="content-item">
+                <span class="time-badge">D+1~3</span>
+                <p class="content-text">수술 후 1~3일: 오전유착이 심할 경우 처방약을 복용하세요</p>
+            </div>
+            <div class="content-item">
+                <span class="time-badge">D+4</span>
+                <p class="content-text">4일차 이후: 통증이 있을 시 복용하시고, 추가 약은 미리 연락주시면 <strong>처방전 발급 가능</strong>합니다</p>
+            </div>
+            <div class="content-item">
+                <span class="time-badge">D+5</span>
+                <p class="content-text">5일차 이후: 상처 소독, 자가에서도 소독을 진행해주세요</p>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="glass-card">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <div class="section-title-area">
+                    <h2>무통주사 제거</h2>
+                    <span>Pain Pump Removal</span>
+                </div>
+            </div>
+            <div class="content-item">
+                <p class="content-text">주사 끝은 부위 2~3cm 부위에서 붙이거나 주사 부위 불편감이 심할 경우 주사선으로부터 <strong>30cm 정도 나온 정도까지 뺀
+                        후</strong> 제거해주세요</p>
+            </div>
+
+            <div class="image-container">
+                <img src="1.jpg" alt="무통주사 연결부위">
+                <div class="image-caption">
+                    <h4>하얀색 연결고리 사진과 동일하게 유지</h4>
+                    <p>WHITE CONNECTOR MUST REMAIN AS SHOWN</p>
+                </div>
+            </div>
+
+            <div class="highlight-box warning">
+                <p><strong>⚠️ 주의:</strong> 반드시 주사라인으로 나올때 천천히 뽑으시고, 이상 시 연락 주시면 됩니다</p>
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="glass-card">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <div class="section-title-area">
+                    <h2>냉찜질 안내</h2>
+                    <span>Cold Compress</span>
+                </div>
+            </div>
+            <div class="content-item">
+                <p class="content-text">수술 다음날부터는 약 1일간의 휴식기간 후 가슴을 <strong>쿨하게 유지</strong>해주세요. (통증 완화 및 부기 감소)</p>
+            </div>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="glass-card">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <div class="section-title-area">
+                    <h2>수술 후 증상 체크</h2>
+                    <span>Symptom Check</span>
+                </div>
+            </div>
+            <div class="symptom-grid">
+                <div class="symptom-item">
+                    <h5>출혈</h5>
+                    <p>가슴 피부 표면에 보기에 반점이 두드러지거나 붓기지거나 출혈 부위가 있을 시 연락</p>
+                </div>
+                <div class="symptom-item">
+                    <h5>발열</h5>
+                    <p>38도 이상의 관계적으로 고열이 동반될 경우 (가슴과 피부를 만졌을 시) 연락</p>
+                </div>
+                <div class="symptom-item">
+                    <h5>부기 / 통증</h5>
+                    <p>가슴의 부기와/혹은 가슴 전정과 등이 나지나, 크시한 붓증이나 유통이나 큰 통증</p>
+                </div>
+                <div class="symptom-item">
+                    <h5>실혈증후</h5>
+                    <p>움직임이 없는 부분의 유통이 느껴지는 경우 연락</p>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 25px;">
+                <p><strong>✓ 참고:</strong> 수술 후 4가지 증상이 복합적으로 발생 시 병원으로 바로 연락 주시거나 긴급히 방문해주세요</p>
+            </div>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="glass-card">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <div class="section-title-area">
+                    <h2>운동 가이드</h2>
+                    <span>Exercise</span>
+                </div>
+            </div>
+            <div class="content-item">
+                <span class="time-badge">2~3주</span>
+                <p class="content-text">가벼운 운동 - 수술 2~3주 후 조깅, 이후로는 가볍게 (스트레칭, 파워워킹 등)</p>
+            </div>
+            <div class="content-item">
+                <span class="time-badge">5~6주</span>
+                <p class="content-text">전신 운동 - 수술 5~6주 이후로는 가능합니다 (하체 런지, 팔굽혀 펴기, 요가 등)</p>
+            </div>
+            <div class="highlight-box">
+                <p><strong>💡 팁:</strong> 가슴 운동은 점진적 시작 시 통증에 맞추어 진행하세요</p>
+            </div>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="glass-card">
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <div class="section-title-area">
+                    <h2>기타 약 섭취</h2>
+                    <span>Supplements</span>
+                </div>
+            </div>
+            <div class="content-item">
+                <p class="content-text">자료로도 드렸지만 당분간 제가 사전에 권고드린 <strong>철분, 비타민, 칼슘 등</strong>은 약 3주~4주 정도 후 섭취를
+                    진행하시되, 다이어트 관련 의약품 등은 자제해주세요</p>
+            </div>
+        </section>
+
+        <!-- Emergency Section -->
+        <section class="emergency-section">
+            <h3 class="emergency-title">비상 연락처</h3>
+            <p class="emergency-subtitle">
+                근무시간에는 병원으로 연락 주시고,<br>
+                수술 후 응급 문의는 담당 간호사님께 문자 또는 전화 해주세요
+            </p>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <p class="contact-label">심혜진 간호사 실장</p>
+                    <p class="contact-number">010-3930-2551</p>
+                </div>
+                <div class="contact-item">
+                    <p class="contact-label">곽지나 간호사</p>
+                    <p class="contact-number">010-2589-1107</p>
+                </div>
+                <div class="contact-item contact-full">
+                    <p class="contact-label">병원 대표번호</p>
+                    <p class="contact-number">02-512-6838 / 02-512-6847</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">
+                근무시간: 월~토 오전 10시 ~ 오후 6시 30분 / 휴무일: 오전 10시 ~ 오후 4시
+            </p>
+            <div class="footer-decoration">✦ ✦ ✦</div>
+        </footer>
+    </div>
+</body>
+
+</html>
